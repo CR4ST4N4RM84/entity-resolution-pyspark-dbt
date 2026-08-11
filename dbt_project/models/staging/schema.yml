@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: stg_resolved_entities
+    description: >
+      Raw output of the PySpark entity-resolution job, one row per source
+      record (not per resolved entity). Multiple rows can share the same
+      resolved_entity_id where the matching job linked them.
+    columns:
+      - name: source_id
+        description: Original identifier from the source system (e.g. CRM123, BIL0045).
+        tests:
+          - unique
+          - not_null
+      - name: source_system
+        description: Which upstream system this record came from.
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['crm', 'billing']
+      - name: resolved_entity_id
+        description: Common identifier assigned by the PySpark matching job. Not unique here by design — one entity can have multiple raw records.
+        tests:
+          - not_null

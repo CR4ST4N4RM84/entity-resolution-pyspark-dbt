@@ -1,0 +1,23 @@
+name: 'entity_resolution'
+version: '1.0.0'
+config-version: 2
+
+profile: 'entity_resolution'
+
+model-paths: ["models"]
+test-paths: ["tests"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  entity_resolution:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
+
+vars:
+  resolved_entities_path:
+    "../data/processed/resolved_entities"

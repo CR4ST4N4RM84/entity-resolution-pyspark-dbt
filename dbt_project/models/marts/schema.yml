@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: dim_entities
+    description: >
+      One row per resolved real-world entity. This is the trusted,
+      deduplicated output that downstream analytics/BI should query instead
+      of the raw source tables.
+    columns:
+      - name: resolved_entity_id
+        description: Canonical identifier for a real-world entity across all sources.
+        tests:
+          - unique
+          - not_null
+      - name: canonical_name
+        description: Chosen display name for the entity (CRM source preferred as system-of-record).
+        tests:
+          - not_null
+      - name: raw_record_count
+        description: How many raw source records were merged into this entity. Values > 1 mean the matching logic actually deduplicated something.
+        tests:
+          - not_null
+      - name: source_system_count
+        description: How many distinct source systems contributed to this entity (1 or 2 in this dataset).
+        tests:
+          - not_null

@@ -1,0 +1,7 @@
+entity_resolution:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: '../data/entity_resolution.duckdb'
+      threads: 4
